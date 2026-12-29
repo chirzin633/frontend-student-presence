@@ -61,3 +61,13 @@ export async function blobErrorMessage(error) {
   }
   return errorMessage(error);
 }
+
+export function isForbidden(error) {
+  return error?.response?.status === 403;
+}
+export function isNotFound(error) {
+  return error?.response?.status === 404;
+}
+export function isUnauthenticated(error) {
+  return error?.response?.status === 401;
+}

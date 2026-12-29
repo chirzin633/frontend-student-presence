@@ -1,6 +1,7 @@
 import {
   BookOpen,
   CalendarDays,
+  CalendarRange,
   ClipboardList,
   FileBarChart,
   GraduationCap,
@@ -14,9 +15,11 @@ import {
   Users,
 } from "lucide-react";
 import { NavLink } from "react-router";
+import { useAuth } from "../../context/AuthContext";
 
 export default function Sidebar(props) {
   const { open, onClose } = props;
+  const { isAdmin } = useAuth();
 
   return (
     <>
@@ -45,61 +48,84 @@ export default function Sidebar(props) {
 
         <div className="flex-1 overflow-y-auto py-4 text-sm">
           <MenuGroup label={"Navigation"}>
-            <MenuItem to="/dashboard" icon={LayoutDashboard} end>
+            <MenuItem
+              to="/dashboard"
+              icon={LayoutDashboard}
+              end
+              onClick={onClose}
+            >
               Dashboard
             </MenuItem>
           </MenuGroup>
 
           <MenuGroup label="Data Master">
-            <MenuItem to="/academic-years" icon={CalendarDays}>
+            <MenuItem
+              to="/academic-years"
+              icon={CalendarDays}
+              onClick={onClose}
+            >
               Tahun Ajaran
             </MenuItem>
-            <MenuItem to="/grade-levels" icon={Layers}>
+            <MenuItem to="/grade-levels" icon={Layers} onClick={onClose}>
               Tingkatan
             </MenuItem>
-            <MenuItem to="/majors" icon={BookOpen}>
+            <MenuItem to="/majors" icon={BookOpen} onClick={onClose}>
               Jurusan
             </MenuItem>
-            <MenuItem to="/classes" icon={School}>
+            <MenuItem to="/classes" icon={School} onClick={onClose}>
               Kelas
             </MenuItem>
-            <MenuItem to="/school-calendar" icon={CalendarDays}>
+            <MenuItem
+              to="/school-calendar"
+              icon={CalendarRange}
+              onClick={onClose}
+            >
               Kalender Sekolah
             </MenuItem>
           </MenuGroup>
 
           <MenuGroup label="Akademik">
-            <MenuItem to="/students" icon={Users}>
+            <MenuItem to="/students" icon={Users} onClick={onClose}>
               Siswa
             </MenuItem>
-            <MenuItem to="/teachers" icon={GraduationCap}>
-              Guru
-            </MenuItem>
+            {isAdmin && (
+              <MenuItem to="/teachers" icon={GraduationCap} onClick={onClose}>
+                Guru
+              </MenuItem>
+            )}
           </MenuGroup>
 
           <MenuGroup label="Absensi">
-            <MenuItem to="/attendance-records" icon={ClipboardList}>
+            <MenuItem
+              to="/attendance-records"
+              icon={ClipboardList}
+              onClick={onClose}
+            >
               Rekap Absensi
             </MenuItem>
-            <MenuItem to="/attendance-events" icon={UserCog}>
+            <MenuItem to="/attendance-events" icon={UserCog} onClick={onClose}>
               Pulang Awal & Insiden
             </MenuItem>
           </MenuGroup>
 
           <MenuGroup label="Laporan">
-            <MenuItem to="/reports" icon={FileBarChart}>
+            <MenuItem to="/reports" icon={FileBarChart} onClick={onClose}>
               Laporan
             </MenuItem>
           </MenuGroup>
 
           <MenuGroup label="Sistem">
-            <MenuItem to="/devices" icon={Monitor}>
-              Perangkat
-            </MenuItem>
-            <MenuItem to="/audit" icon={ScrollText}>
-              Audit Log
-            </MenuItem>
-            <MenuItem to="/school-settings" icon={Settings}>
+            {isAdmin && (
+              <>
+                <MenuItem to="/devices" icon={Monitor} onClick={onClose}>
+                  Perangkat
+                </MenuItem>
+                <MenuItem to="/audit" icon={ScrollText} onClick={onClose}>
+                  Audit Log
+                </MenuItem>
+              </>
+            )}
+            <MenuItem to="/school-settings" icon={Settings} onClick={onClose}>
               Pengaturan Sekolah
             </MenuItem>
           </MenuGroup>
@@ -122,11 +148,12 @@ function MenuGroup(props) {
 }
 
 function MenuItem(props) {
-  const { to, icon: Icon, children, end } = props;
+  const { to, icon: Icon, children, end, onClick } = props;
   return (
     <NavLink
       to={to}
       end={end}
+      onClick={onClick}
       className={({ isActive }) =>
         `flex items-center gap-3 px-6 py-2.5 transition ${
           isActive
