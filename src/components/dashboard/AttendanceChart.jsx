@@ -4,12 +4,8 @@ import Chart from "react-apexcharts";
 export default function AttendanceChart({ summary }) {
   const { on_time, late, sick, permission, absent } = summary;
 
-  const series = useMemo(
-    () => [on_time, late, sick, permission, absent],
-    [on_time, late, sick, permission, absent],
-  );
-
-  const total = series.reduce((a, b) => a + b, 0);
+  const series = [on_time, late, sick, permission, absent];
+  const total = on_time + late + sick + permission + absent;
 
   const options = useMemo(
     () => ({
@@ -42,7 +38,7 @@ export default function AttendanceChart({ summary }) {
                 fontSize: "22px",
                 fontWeight: 300,
                 color: "#e2e8f0",
-                formatter: (val) => val,
+                formatter: (value) => value,
               },
               total: {
                 show: true,
@@ -56,7 +52,7 @@ export default function AttendanceChart({ summary }) {
       },
       tooltip: {
         theme: "dark",
-        y: { formatter: (v) => `${v} siswa` },
+        y: { formatter: (value) => `${value} siswa` },
       },
     }),
     [total],

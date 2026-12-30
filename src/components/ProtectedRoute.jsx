@@ -1,15 +1,16 @@
-import { Navigate, useLocation } from "react-router";
-import { clearToken, getToken } from "../lib/auth";
+import { Navigate, useLocation, useNavigate } from "react-router";
 import { useAuth } from "../context/AuthContext";
 import { Loader2 } from "lucide-react";
+import { clearToken } from "../lib/auth";
 
 export default function ProtectedRoute({ children }) {
   const location = useLocation();
+  const navigate = useNavigate();
   const { status, user, bootError, retryBoot } = useAuth();
 
-  // belum ada token langsung login
-  if (!getToken()) {
-    return <Navigate to="/login" replace state={{ from: location }} />;
+  function handleBackToLogin() {
+    clearToken();
+    navigate("/login", { replace: true });
   }
 
   // sedang restore /profile
@@ -39,10 +40,7 @@ export default function ProtectedRoute({ children }) {
             Coba Lagi
           </button>
           <button
-            onClick={() => {
-              clearToken();
-              window.location.assign("/login");
-            }}
+            onClick={handleBackToLogin}
             className="px-4 py-2 rounded border border-dash-border text-sm text-text-primary hover:bg-dash-card"
           >
             Ke Halaman Login

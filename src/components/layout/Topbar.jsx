@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router";
 import { useAuth } from "../../context/AuthContext";
 import { Bell, Menu, Search, Settings, Sun, User } from "lucide-react";
+import { confirmAction } from "../../lib/alert";
 
 export default function Topbar(props) {
   const { onMenuClick } = props;
@@ -9,7 +10,7 @@ export default function Topbar(props) {
   const { user, logout } = useAuth();
 
   async function handleLogout() {
-    const ok = await confirmAction({
+    const isConfirmed = await confirmAction({
       title: "Keluar dari aplikasi?",
       text: "Anda harus login kembali untuk mengakses dashboard.",
       confirmText: "Ya, keluar",
@@ -17,7 +18,7 @@ export default function Topbar(props) {
       confirmButtonColor: "#04a9f5",
     });
 
-    if (ok) {
+    if (!isConfirmed) {
       return;
     }
 
@@ -63,7 +64,7 @@ export default function Topbar(props) {
         <button
           onClick={handleLogout}
           className="flex items-center gap-2 hover:text-white transition"
-          title={user ? `${user.name} — keluar` : "Keluar"}
+          title={user ? `${user.name} - keluar` : "Keluar"}
         >
           <User className="w-5 h-5" />
           <span className="hidden md:inline text-sm text-text-primary">

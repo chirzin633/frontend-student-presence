@@ -18,7 +18,7 @@ import { NavLink } from "react-router";
 import { useAuth } from "../../context/AuthContext";
 
 export default function Sidebar(props) {
-  const { open, onClose } = props;
+  const { isOpen, onClose } = props;
   const { isAdmin } = useAuth();
 
   return (
@@ -27,13 +27,13 @@ export default function Sidebar(props) {
       <div
         onClick={onClose}
         className={`fixed inset-0 bg-black/50 z-20 lg:hidden ${
-          open ? "" : "hidden"
+          isOpen ? "" : "hidden"
         }`}
       />
 
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-30 w-64 bg-dash-card flex flex-col transition-transform duration-300 border-r border-dash-border/50 ${
-          open ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
+        className={`fixed lg:static inset-y-0 left-0 z-30 w-65 bg-dash-card flex flex-col transition-transform duration-300 border-r border-dash-border/50 ${
+          isOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         }`}
       >
         {/* brand */}

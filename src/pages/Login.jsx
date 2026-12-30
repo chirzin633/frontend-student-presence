@@ -1,15 +1,15 @@
-import { data, useLocation, useNavigate } from "react-router";
-import { useAuth } from "../context/AuthContext";
 import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation } from "@tanstack/react-query";
+import { Loader2, School } from "lucide-react";
 import z from "zod";
+import { useAuth } from "../context/AuthContext";
 import { api, errorMessage } from "../lib/api";
 import { showToast } from "../lib/alert";
-import { Loader2, School } from "lucide-react";
-import { useMutation } from "@tanstack/react-query";
 
-const schema = z.object({
+const loginSchema = z.object({
   email: z
     .string()
     .min(1, "Email wajib diisi.")
@@ -21,24 +21,15 @@ export default function Login() {
   const navigate = useNavigate();
   const location = useLocation();
   const { login } = useAuth();
+
   const [serverError, setServerError] = useState("");
   const [cooldown, setCooldown] = useState(0);
-
-  useEffect(() => {
-    if (cooldown <= 0) return;
-
-    const timer = setInterval(() => {
-      setCooldown((prev) => prev - 1);
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, [cooldown]);
 
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm({ resolver: zodResolver(schema) });
+    formState: { errors },
+  } = useForm({ resolver: zodResolver(loginSchema) });
 
   const loginMutation = useMutation({
     mutationFn: async (values) => {
@@ -49,8 +40,13 @@ export default function Login() {
       login(data.token, data.user);
       showToast("success", "Login berhasil");
 
-      const from = location.state?.from?.pathname || "/";
-      navigate(from, { replace: true });
+      const rawFrom = location.state?.from?.pathname;
+      const isSafeInternalPath =
+        typeof rawFrom === "string" &&
+        rawFrom.startsWith("/") &&
+        !rawFrom.startsWith("//");
+
+      navigate(isSafeInternalPath ? rawFrom : "/dashboard", { replace: true });
     },
     onError: (error) => {
       const status = error?.response?.status;
@@ -69,7 +65,17 @@ export default function Login() {
     },
   });
 
-  async function onSubmit(values) {
+  useEffect(() => {
+    if (cooldown <= 0) return;
+
+    const timer = setInterval(() => {
+      setCooldown((previous) => previous - 1);
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [cooldown]);
+
+  function handleLoginSubmit(values) {
     if (cooldown > 0) return;
     setServerError("");
     loginMutation.mutate(values);
@@ -84,7 +90,7 @@ export default function Login() {
         <div className="w-5 h-5 rounded-full bg-brand-blue absolute top-16 -right-32 z-0 hidden sm:block animate-float-dot-right" />
         <div className="w-5 h-5 rounded-full bg-brand-teal absolute bottom-16 -left-36 z-0 hidden sm:block animate-float-dot-left" />
 
-        {/* kartu login */}
+        {/* Kartu login */}
         <div className="relative z-10 bg-white rounded-md shadow-xl p-8 sm:p-10">
           <div className="flex items-center justify-center gap-3 mb-6">
             <div className="w-9 h-9 rounded-lg bg-gradient-teal flex items-center justify-center text-white shadow-sm">
@@ -106,7 +112,7 @@ export default function Login() {
           )}
 
           <form
-            onSubmit={handleSubmit(onSubmit)}
+            onSubmit={handleSubmit(handleLoginSubmit)}
             className="space-y-4"
             noValidate
           >

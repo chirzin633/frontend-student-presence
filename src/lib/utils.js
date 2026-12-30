@@ -95,3 +95,17 @@ export const BULK_OUTCOME_LABEL = {
   graduated: "Lulus",
   withdrawn: "Keluar",
 };
+
+// bangun query string dari objek, buang nilai kosong / null
+export function buildQuery(params = {}) {
+  const query = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => {
+    if (value === "" || value === null || value === undefined) {
+      return;
+    }
+
+    query.append(key, value);
+  });
+
+  return query.toString();
+}
