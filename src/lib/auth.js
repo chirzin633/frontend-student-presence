@@ -1,15 +1,25 @@
-let token = null;
+const STORAGE_KEY = "ps_access_token";
 
 export function getToken() {
-  return token;
+  try {
+    return sessionStorage.getItem(STORAGE_KEY);
+  } catch {
+    return null;
+  }
 }
 
 export function setToken(nextToken) {
-  token = nextToken;
+  try {
+    if (nextToken) {
+      sessionStorage.setItem(STORAGE_KEY, nextToken);
+    } else {
+      sessionStorage.removeItem(STORAGE_KEY);
+    }
+  } catch {}
 }
 
 export function clearToken() {
-  token = null;
+  setToken(null);
 }
 
 export function isAuthenticated() {

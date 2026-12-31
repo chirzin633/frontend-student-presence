@@ -6,10 +6,10 @@ import { clearToken } from "../lib/auth";
 export default function ProtectedRoute({ children }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const { status, user, bootError, retryBoot } = useAuth();
+  const { status, user, bootError, retryBoot, logout } = useAuth();
 
-  function handleBackToLogin() {
-    clearToken();
+  async function handleBackToLogin() {
+    await logout();
     navigate("/login", { replace: true });
   }
 

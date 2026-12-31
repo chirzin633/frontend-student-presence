@@ -43,12 +43,6 @@ export default function Topbar(props) {
 
       <div className="flex items-center gap-5 sm:gap-6 text-text-secondary">
         <button
-          className="hover:text-white transition hidden sm:block"
-          title="Tema"
-        >
-          <Sun className="w-5 h-5" />
-        </button>
-        <button
           onClick={() => navigate("/school-settings")}
           className="hover:text-white transition hidden sm:block"
           title="Pengaturan"

@@ -68,11 +68,11 @@ export default function Login() {
   useEffect(() => {
     if (cooldown <= 0) return;
 
-    const timer = setInterval(() => {
+    const timer = setTimeout(() => {
       setCooldown((previous) => previous - 1);
     }, 1000);
 
-    return () => clearInterval(timer);
+    return () => clearTimeout(timer);
   }, [cooldown]);
 
   function handleLoginSubmit(values) {

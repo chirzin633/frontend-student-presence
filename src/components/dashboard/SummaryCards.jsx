@@ -14,14 +14,18 @@ export default function SummaryCards({ summary }) {
   const notPresent = absent + sick + permission;
   const total = total_active_students || 0;
 
-  const pct = (n) => (total > 0 ? Math.round((n / total) * 1000) / 10 : 0);
+  function toPercent(count, total) {
+    if (total === 0) {
+      return 0;
+    }
+    return Math.round((count / total) * 1000) / 10;
+  }
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-6">
       <StatCard
         title="Total Siswa Aktif"
         value={total}
-        percent={100}
         trend="neutral"
         barClassName="bg-gradient-teal"
         hint="Siswa berstatus aktif hari ini"
@@ -30,7 +34,7 @@ export default function SummaryCards({ summary }) {
       <StatCard
         title="Hadir Hari Ini"
         value={present}
-        percent={pct(present)}
+        percent={toPercent(present, total)}
         trend="up"
         barClassName="bg-gradient-teal"
         hint={`Tepat waktu ${on_time} · Terlambat ${late}`}
@@ -39,7 +43,7 @@ export default function SummaryCards({ summary }) {
       <StatCard
         title="Terlambat"
         value={late}
-        percent={pct(late)}
+        percent={toPercent(late, total)}
         trend={late > 0 ? "down" : "neutral"}
         barClassName="bg-gradient-purple"
         hint="Scan melewati batas tepat waktu"
@@ -48,7 +52,7 @@ export default function SummaryCards({ summary }) {
       <StatCard
         title="Tidak Hadir"
         value={notPresent}
-        percent={pct(notPresent)}
+        percent={toPercent(notPresent, total)}
         trend={notPresent > 0 ? "down" : "neutral"}
         barClassName="bg-[#f44236]"
         hint={`Alpa ${absent} · Sakit ${sick} · Izin ${permission}`}

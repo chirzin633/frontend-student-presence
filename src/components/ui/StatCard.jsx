@@ -29,11 +29,11 @@ export default function StatCard(props) {
           )}
           <span className="text-2xl font-light text-white">{value}</span>
         </div>
-        {percent != null && (
+        {percent != null && trend !== "neutral" && (
           <span className="text-xs text-gray-300">{percent}%</span>
         )}
       </div>
-      {percent != null && (
+      {percent != null && trend !== "neutral" && (
         <ProgressBar value={percent} barClassName={barClassName} />
       )}
       {hint && <p className="text-xs text-text-secondary mt-3">{hint}</p>}

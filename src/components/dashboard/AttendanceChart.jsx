@@ -2,7 +2,13 @@ import { useMemo } from "react";
 import Chart from "react-apexcharts";
 
 export default function AttendanceChart({ summary }) {
-  const { on_time, late, sick, permission, absent } = summary;
+  const {
+    on_time = 0,
+    late = 0,
+    sick = 0,
+    permission = 0,
+    absent = 0,
+  } = summary;
 
   const series = [on_time, late, sick, permission, absent];
   const total = on_time + late + sick + permission + absent;
