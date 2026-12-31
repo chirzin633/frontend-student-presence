@@ -9,6 +9,8 @@ import Forbidden from "../pages/Forbidden";
 import AcademicYearListPage from "../pages/academic-years/AcademicYearListPage";
 import GradeLevelListPage from "../pages/grade-levels/GradeLevelListPage";
 import MajorListPage from "../pages/majors/MajorListPage";
+import ClassListPage from "../pages/classes/ClassListPage";
+import SchoolCalendarListPage from "../pages/school-calendar/SchoolCalendarListPage";
 
 function Placeholder({ title }) {
   return (
@@ -42,10 +44,10 @@ export const router = createBrowserRouter([
         element: <GradeLevelListPage title="Tingkatan" />,
       },
       { path: "majors", element: <MajorListPage title="Jurusan" /> },
-      { path: "classes", element: <Placeholder title="Kelas" /> },
+      { path: "classes", element: <ClassListPage title="Kelas" /> },
       {
         path: "school-calendar",
-        element: <Placeholder title="Kalender Sekolah" />,
+        element: <SchoolCalendarListPage title="Kalender Sekolah" />,
       },
       { path: "students", element: <Placeholder title="Siswa" /> },
       {
