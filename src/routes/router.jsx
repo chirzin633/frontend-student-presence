@@ -6,6 +6,9 @@ import Dashboard from "../pages/Dashboard";
 import NotFound from "../pages/NotFound";
 import RoleRoute from "../components/RoleRoute";
 import Forbidden from "../pages/Forbidden";
+import AcademicYearListPage from "../pages/academic-years/AcademicYearListPage";
+import GradeLevelListPage from "../pages/grade-levels/GradeLevelListPage";
+import MajorListPage from "../pages/majors/MajorListPage";
 
 function Placeholder({ title }) {
   return (
@@ -30,9 +33,15 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <Navigate to={"/dashboard"} replace /> },
       { path: "dashboard", element: <Dashboard /> },
-      { path: "academic-years", element: <Placeholder title="Tahun Ajaran" /> },
-      { path: "grade-levels", element: <Placeholder title="Tingkatan" /> },
-      { path: "majors", element: <Placeholder title="Jurusan" /> },
+      {
+        path: "academic-years",
+        element: <AcademicYearListPage title="Tahun Ajaran" />,
+      },
+      {
+        path: "grade-levels",
+        element: <GradeLevelListPage title="Tingkatan" />,
+      },
+      { path: "majors", element: <MajorListPage title="Jurusan" /> },
       { path: "classes", element: <Placeholder title="Kelas" /> },
       {
         path: "school-calendar",
