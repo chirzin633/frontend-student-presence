@@ -11,6 +11,8 @@ import GradeLevelListPage from "../pages/grade-levels/GradeLevelListPage";
 import MajorListPage from "../pages/majors/MajorListPage";
 import ClassListPage from "../pages/classes/ClassListPage";
 import SchoolCalendarListPage from "../pages/school-calendar/SchoolCalendarListPage";
+import StudentListPage from "../pages/students/StudentListPage";
+import StudentDetailPage from "../pages/students/StudentDetailPage";
 
 function Placeholder({ title }) {
   return (
@@ -49,7 +51,8 @@ export const router = createBrowserRouter([
         path: "school-calendar",
         element: <SchoolCalendarListPage title="Kalender Sekolah" />,
       },
-      { path: "students", element: <Placeholder title="Siswa" /> },
+      { path: "students", element: <StudentListPage title="Siswa" /> },
+      { path: "students/:id", element: <StudentDetailPage title="Siswa" /> },
       {
         path: "teachers",
         element: (
