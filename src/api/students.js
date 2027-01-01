@@ -60,4 +60,41 @@ export const studentsApi = {
 
     return res;
   },
+
+  async listContacts(studentId, signal) {
+    const { data } = await api.get(`/students/${studentId}/contacts`, {
+      signal,
+    });
+    return data.data;
+  },
+
+  async createContact(studentId, payload) {
+    const { data } = await api.post(`/students/${studentId}/contacts`, payload);
+    return data;
+  },
+
+  async updateContact(studentId, contactId, payload) {
+    const { data } = await api.put(
+      `/students/${studentId}/contacts/${contactId}`,
+      payload,
+    );
+    return data;
+  },
+
+  async deleteContact(studentId, contactId) {
+    const { data } = await api.delete(
+      `/students/${studentId}/contacts/${contactId}`,
+    );
+    return data;
+  },
+
+  async createPlacement(payload) {
+    const { data } = await api.post("/student-placements", payload);
+    return data;
+  },
+
+  async transfer(studentId, payload) {
+    const { data } = await api.post(`/students/${studentId}/transfer`, payload);
+    return data;
+  },
 };

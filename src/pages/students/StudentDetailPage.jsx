@@ -6,12 +6,14 @@ import Skeleton from "../../components/ui/Skeleton";
 import { blobErrorMessage, errorMessage } from "../../lib/api";
 import {
   ArrowLeft,
+  ArrowRightLeft,
   Download,
   Pencil,
   Power,
   PowerOff,
   QrCode,
   User,
+  UserPlus,
 } from "lucide-react";
 import Badge from "../../components/ui/Badge";
 import { formatDate } from "../../lib/utils";
@@ -22,6 +24,9 @@ import StudentFormModal from "./StudentFormModal";
 import { confirmAction, showError, showToast } from "../../lib/alert";
 import { triggerBlobDownload } from "../../lib/download";
 import ReplaceBarcodeModal from "./ReplaceBarcodeModal";
+import StudentContactsTab from "./StudentContactsTab";
+import PlacementModal from "./PlacementModal";
+import TransferModal from "./TransferModal";
 
 export default function StudentDetailPage() {
   const navigate = useNavigate();
@@ -33,6 +38,10 @@ export default function StudentDetailPage() {
   const [barcodeOpen, setBarcodeOpen] = useState(false);
 
   const [isDownloading, setIsDownloading] = useState(false);
+  const [activeTab, setActiveTab] = useState("info");
+
+  const [placementOpen, setPlacementOpen] = useState(false);
+  const [transferOpen, setTransferOpen] = useState(false);
 
   const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["students", "detail", id],
@@ -178,6 +187,19 @@ export default function StudentDetailPage() {
                 Ganti Barcode
               </Button>
             )}
+
+            {data.current_class ? (
+              <Button variant="outline" onClick={() => setTransferOpen(true)}>
+                <ArrowRightLeft className="w-4 h-4" />
+                Transfer Kelas
+              </Button>
+            ) : (
+              <Button variant="outline" onClick={() => setPlacementOpen(true)}>
+                <UserPlus className="w-4 h-4" />
+                Tempatkan ke Kelas
+              </Button>
+            )}
+
             {isActive ? (
               <Button
                 variant="danger"
@@ -231,30 +253,65 @@ export default function StudentDetailPage() {
 
         {/* data siswa */}
         <div className="lg:col-span-2 bg-dash-card rounded shadow-sm p-6">
-          <h3 className="text-sm font-medium text-gray-200 mb-4">Data Siswa</h3>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-            <InfoRow label="NIS" value={data.nis} />
-            <InfoRow label="Nama Lengkap" value={data.full_name} />
-            <InfoRow
-              label="Jenis Kelamin"
-              value={data.gender === "L" ? "Laki-laki" : "Perempuan"}
-            />
-            <InfoRow label="Tempat Lahir" value={data.place_of_birth ?? "-"} />
-            <InfoRow
-              label="Tanggal Lahir"
-              value={data.date_of_birth ? formatDate(data.date_of_birth) : "-"}
-            />
-            <InfoRow
-              label="Kelas Saat Ini"
-              value={data.current_class?.name ?? "-"}
-            />
-            <InfoRow
-              label="Barcode Aktif"
-              value={data.active_barcode?.value ?? "-"}
-            />
-            <InfoRow label="Alamat" value={data.address ?? "-"} />
+          <div className="flex items-center gap-4 border-b border-dash-border mb-4">
+            <button
+              type="button"
+              onClick={() => setActiveTab("info")}
+              className={`pb-2 text-sm font-medium border-b-2 transition ${
+                activeTab === "info"
+                  ? "border-brand-teal text-white"
+                  : "border-transparent text-text-secondary hover:text-white"
+              }`}
+            >
+              Data Siswa
+            </button>
+            {isAdmin && (
+              <button
+                type="button"
+                onClick={() => setActiveTab("contacts")}
+                className={`pb-2 text-sm font-medium border-b-2 transition ${
+                  activeTab === "contacts"
+                    ? "border-brand-teal text-white"
+                    : "border-transparent text-text-secondary hover:text-white"
+                }`}
+              >
+                Kontak
+              </button>
+            )}
           </div>
+          {activeTab === "info" && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <InfoRow label="NIS" value={data.nis} />
+              <InfoRow label="Nama Lengkap" value={data.full_name} />
+              <InfoRow
+                label="Jenis Kelamin"
+                value={data.gender === "L" ? "Laki-laki" : "Perempuan"}
+              />
+              <InfoRow
+                label="Tempat Lahir"
+                value={data.place_of_birth ?? "-"}
+              />
+              <InfoRow
+                label="Tanggal Lahir"
+                value={
+                  data.date_of_birth ? formatDate(data.date_of_birth) : "-"
+                }
+              />
+              <InfoRow
+                label="Kelas Saat Ini"
+                value={data.current_class?.name ?? "-"}
+              />
+              <InfoRow
+                label="Barcode Aktif"
+                value={data.active_barcode?.value ?? "-"}
+              />
+              <InfoRow label="Alamat" value={data.address ?? "-"} />
+            </div>
+          )}
+
+          {activeTab === "contacts" && isAdmin && (
+            <StudentContactsTab studentId={data.id} />
+          )}
         </div>
       </div>
 
@@ -267,6 +324,18 @@ export default function StudentDetailPage() {
       <ReplaceBarcodeModal
         isOpen={barcodeOpen}
         onClose={() => setBarcodeOpen(false)}
+        student={data}
+      />
+
+      <PlacementModal
+        isOpen={placementOpen}
+        onClose={() => setPlacementOpen(false)}
+        student={data}
+      />
+
+      <TransferModal
+        isOpen={transferOpen}
+        onClose={() => setTransferOpen(false)}
         student={data}
       />
     </div>
