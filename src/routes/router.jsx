@@ -14,6 +14,7 @@ import SchoolCalendarListPage from "../pages/school-calendar/SchoolCalendarListP
 import StudentListPage from "../pages/students/StudentListPage";
 import StudentDetailPage from "../pages/students/StudentDetailPage";
 import BulkPromotionPage from "../pages/students/BulkPromotionPage";
+import TeacherListPage from "../pages/teachers/TeacherListPage";
 
 function Placeholder({ title }) {
   return (
@@ -67,7 +68,7 @@ export const router = createBrowserRouter([
         path: "teachers",
         element: (
           <RoleRoute allow="admin">
-            <Placeholder title="Guru" />
+            <TeacherListPage />
           </RoleRoute>
         ),
       },
