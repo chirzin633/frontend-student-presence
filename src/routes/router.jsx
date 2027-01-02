@@ -15,6 +15,7 @@ import StudentListPage from "../pages/students/StudentListPage";
 import StudentDetailPage from "../pages/students/StudentDetailPage";
 import BulkPromotionPage from "../pages/students/BulkPromotionPage";
 import TeacherListPage from "../pages/teachers/TeacherListPage";
+import AttendanceRecordListPage from "../pages/attendance/AttendanceRecordListPage";
 
 function Placeholder({ title }) {
   return (
@@ -74,7 +75,7 @@ export const router = createBrowserRouter([
       },
       {
         path: "attendance-records",
-        element: <Placeholder title="Rekap Absensi" />,
+        element: <AttendanceRecordListPage title="Rekap Absensi" />,
       },
       {
         path: "attendance-events",
