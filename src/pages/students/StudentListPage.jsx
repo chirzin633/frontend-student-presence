@@ -6,7 +6,16 @@ import { studentsApi } from "../../api/students";
 import { classesApi } from "../../api/masterData";
 import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
-import { Download, Eye, FileDown, Pencil, Plus } from "lucide-react";
+import {
+  ArrowUpDown,
+  Download,
+  Eye,
+  FileDown,
+  FileSpreadsheet,
+  Pencil,
+  Plus,
+  Upload,
+} from "lucide-react";
 import PageHeader from "../../components/ui/PageHeader";
 import { SelectInput, TextInput } from "../../components/ui/Input";
 import Table from "../../components/ui/Table";
@@ -16,6 +25,8 @@ import StudentFormModal from "./StudentFormModal";
 import { confirmAction, showError } from "../../lib/alert";
 import { triggerBlobDownload } from "../../lib/download";
 import { blobErrorMessage } from "../../lib/api";
+import ImportStudentsModal from "./ImportStudentsModal";
+import BulkUpdateStudentsModal from "./BulkUpdateStudentsModal";
 
 export default function StudentListPage() {
   const { isAdmin } = useAuth();
@@ -33,6 +44,9 @@ export default function StudentListPage() {
 
   const [isDownloading, setIsDownloading] = useState(false);
   const [isDownloadingClass, setIsDownloadingClass] = useState(false);
+
+  const [importOpen, setImportOpen] = useState(false);
+  const [bulkUpdateOpen, setBulkUpdateOpen] = useState(false);
 
   const params = {
     page,
@@ -222,6 +236,26 @@ export default function StudentListPage() {
 
           {isAdmin && (
             <>
+              <Button variant="outline" onClick={() => setImportOpen(true)}>
+                <Upload className="w-4 h-4" />
+                Import
+              </Button>
+              <Button variant="outline" onClick={() => setBulkUpdateOpen(true)}>
+                <FileSpreadsheet className="w-4 h-4" />
+                Bulk Update
+              </Button>
+              <Button
+                variant="outline"
+                onClick={() => navigate("/students/bulk-promotion")}
+              >
+                <ArrowUpDown className="w-4 h-4" />
+                Promosi Massal
+              </Button>
+            </>
+          )}
+
+          {isAdmin && (
+            <>
               <Button
                 loading={isDownloadingClass}
                 variant="outline"
@@ -258,6 +292,16 @@ export default function StudentListPage() {
         isOpen={formOpen}
         onClose={() => setFormOpen(false)}
         student={editingStudent}
+      />
+
+      <ImportStudentsModal
+        isOpen={importOpen}
+        onClose={() => setImportOpen(false)}
+      />
+
+      <BulkUpdateStudentsModal
+        isOpen={bulkUpdateOpen}
+        onClose={() => setBulkUpdateOpen(false)}
       />
     </div>
   );

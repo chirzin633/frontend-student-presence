@@ -97,4 +97,62 @@ export const studentsApi = {
     const { data } = await api.post(`/students/${studentId}/transfer`, payload);
     return data;
   },
+
+  async downloadImportTemplate() {
+    const res = await api.get("/students/import/template", {
+      responseType: "blob",
+    });
+    return res;
+  },
+
+  async downloadBulkUpdateTemplate() {
+    const res = await api.get("/students/bulk-update/template", {
+      responseType: "blob",
+    });
+    return res;
+  },
+
+  async previewImport(file) {
+    const formData = new FormData();
+    formData.append("file", file);
+    const { data } = await api.post("/students/import/preview", formData);
+    return data.data;
+  },
+
+  async previewBulkUpdate(file) {
+    const formData = new FormData();
+    formData.append("file", file);
+    const { data } = await api.post("/students/bulk-update/preview", formData);
+    return data.data;
+  },
+
+  async confirmImport(validRows) {
+    const { data } = await api.post("/students/import/confirm", {
+      valid_rows: validRows,
+    });
+    return data;
+  },
+
+  async confirmBulkUpdate(validRows) {
+    const { data } = await api.post("/students/bulk-update/confirm", {
+      valid_rows: validRows,
+    });
+    return data;
+  },
+
+  async previewBulkPromotion(items) {
+    const { data } = await api.post(
+      "/student-placements/bulk-promotion/preview",
+      { items },
+    );
+    return data.data;
+  },
+
+  async confirmBulkPromotion(payload) {
+    const { data } = await api.post(
+      "/student-placements/bulk-promotion/confirm",
+      payload,
+    );
+    return data;
+  },
 };

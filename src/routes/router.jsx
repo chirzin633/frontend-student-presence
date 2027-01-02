@@ -13,6 +13,7 @@ import ClassListPage from "../pages/classes/ClassListPage";
 import SchoolCalendarListPage from "../pages/school-calendar/SchoolCalendarListPage";
 import StudentListPage from "../pages/students/StudentListPage";
 import StudentDetailPage from "../pages/students/StudentDetailPage";
+import BulkPromotionPage from "../pages/students/BulkPromotionPage";
 
 function Placeholder({ title }) {
   return (
@@ -53,6 +54,15 @@ export const router = createBrowserRouter([
       },
       { path: "students", element: <StudentListPage title="Siswa" /> },
       { path: "students/:id", element: <StudentDetailPage title="Siswa" /> },
+      {
+        path: "students/bulk-promotion",
+        element: (
+          <RoleRoute allow="admin">
+            <BulkPromotionPage />
+          </RoleRoute>
+        ),
+      },
+
       {
         path: "teachers",
         element: (
